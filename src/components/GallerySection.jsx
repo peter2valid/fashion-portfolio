@@ -159,7 +159,7 @@ const GallerySection = () => {
                 >
                   {/* Cover Image */}
                   <picture>
-                    <source srcSet={category.coverImage.replace('.jpg', '.webp')} type="image/webp" />
+                    <source srcSet={category.coverImage.replace(/\.jpe?g$/i, '.webp')} type="image/webp" />
                     <img
                       src={category.coverImage}
                       alt={category.name}
@@ -257,7 +257,7 @@ const GallerySection = () => {
                   >
                     {/* Image */}
                     <picture>
-                      <source srcSet={image.src.replace('.jpg', '.webp')} type="image/webp" />
+                      <source srcSet={image.src.replace(/\.jpe?g$/i, '.webp')} type="image/webp" />
                       <img
                         src={image.src}
                         alt={image.alt}
@@ -364,7 +364,6 @@ const GallerySection = () => {
                 damping: 25
               }}
               onClick={(e) => e.stopPropagation()}
-              loading="lazy"
             />
 
             {/* Counter & Navigation Hint */}

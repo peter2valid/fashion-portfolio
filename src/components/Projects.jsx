@@ -80,7 +80,7 @@ const Projects = () => {
               {/* Image */}
               <div className="relative h-80 overflow-hidden">
                 <picture>
-                  <source srcSet={project.image.replace('.jpg', '.webp')} type="image/webp" />
+                  <source srcSet={project.image.replace(/\.jpe?g$/i, '.webp')} type="image/webp" />
                   <img
                     src={project.image}
                     alt={project.title}
