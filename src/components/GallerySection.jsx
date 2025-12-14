@@ -6,8 +6,6 @@ const GallerySection = () => {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadedImages, setLoadedImages] = useState(0);
 
   // Define 3 categories with 6 images each
   const categories = [
@@ -51,31 +49,6 @@ const GallerySection = () => {
 
   // Get all images for lightbox navigation
   const allImages = categories.flatMap(cat => cat.images);
-
-  // Preload category cover images
-  useEffect(() => {
-    const totalCoverImages = categories.length;
-    let loaded = 0;
-
-    categories.forEach((category) => {
-      const img = new Image();
-      img.src = category.coverImage;
-      img.onload = () => {
-        loaded++;
-        setLoadedImages(loaded);
-        if (loaded === totalCoverImages) {
-          setTimeout(() => setIsLoading(false), 300); // Smooth transition
-        }
-      };
-      img.onerror = () => {
-        loaded++;
-        setLoadedImages(loaded);
-        if (loaded === totalCoverImages) {
-          setTimeout(() => setIsLoading(false), 300);
-        }
-      };
-    });
-  }, []);
 
   const openCategory = (categoryId) => {
     setSelectedCategory(categoryId);
@@ -154,92 +127,9 @@ const GallerySection = () => {
           </motion.p>
         </motion.div>
 
-        {/* Loading Animation */}
-        {isLoading ? (
-          <motion.div
-            className="flex flex-col items-center justify-center py-20"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            {/* Elegant Loading Spinner */}
-            <div className="relative w-24 h-24 mb-8">
-              {/* Outer rotating ring */}
-              <motion.div
-                className="absolute inset-0 rounded-full border-4 border-fashionRed/20"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-              />
-              
-              {/* Inner rotating ring */}
-              <motion.div
-                className="absolute inset-2 rounded-full border-4 border-t-fashionRed border-r-transparent border-b-transparent border-l-transparent"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-              />
-              
-              {/* Center starburst */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Starburst className="w-8 h-8 animate-pulse" />
-              </div>
-            </div>
-
-            {/* Loading Text */}
-            <motion.div
-              className="text-center"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <h3 className="font-fashion text-2xl md:text-3xl text-fashionRed mb-2">
-                Loading Gallery
-              </h3>
-              <p className="font-body text-textBlack/70 text-sm">
-                Preparing your visual journey...
-              </p>
-              
-              {/* Progress indicator */}
-              <div className="mt-6 w-64 mx-auto">
-                <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-fashionRed to-red-700"
-                    initial={{ width: "0%" }}
-                    animate={{ width: `${(loadedImages / categories.length) * 100}%` }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                  />
-                </div>
-                <p className="font-body text-xs text-textBlack/50 mt-2">
-                  {loadedImages} / {categories.length} images loaded
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Decorative starbursts */}
-            <div className="flex gap-3 mt-8">
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}
-              >
-                <Starburst className="w-4 h-4" />
-              </motion.div>
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
-              >
-                <Starburst className="w-4 h-4" />
-              </motion.div>
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 1.5, repeat: Infinity, delay: 0.6 }}
-              >
-                <Starburst className="w-4 h-4" />
-              </motion.div>
-            </div>
-          </motion.div>
-        ) : (
-          /* Category View or Image Grid */
-          <AnimatePresence mode="wait">
-            {selectedCategory === null ? (
+        {/* Category View or Image Grid */}
+        <AnimatePresence mode="wait">
+          {selectedCategory === null ? (
             /* Category Cards */
             <motion.div
               key="categories"
@@ -257,8 +147,7 @@ const GallerySection = () => {
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ 
-                    duration: 0.6, 
-                    delay: index * 0.15,
+                    duration: 0.3,
                     ease: "easeOut"
                   }}
                   whileHover={{ 
@@ -269,12 +158,15 @@ const GallerySection = () => {
                   onClick={() => openCategory(category.id)}
                 >
                   {/* Cover Image */}
-                  <img
-                    src={category.coverImage}
-                    alt={category.name}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
+                  <picture>
+                    <source srcSet={category.coverImage.replace('.jpg', '.webp')} type="image/webp" />
+                    <img
+                      src={category.coverImage}
+                      alt={category.name}
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                  </picture>
 
                   {/* Gradient Overlay */}
                   <div className={`absolute inset-0 bg-gradient-to-t ${category.color} opacity-60 group-hover:opacity-80 transition-all duration-500`}></div>
@@ -353,8 +245,7 @@ const GallerySection = () => {
                     initial={{ opacity: 0, y: 50, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ 
-                      duration: 0.5, 
-                      delay: index * 0.1,
+                      duration: 0.3,
                       ease: "easeOut"
                     }}
                     whileHover={{ 
@@ -365,12 +256,15 @@ const GallerySection = () => {
                     onClick={() => openLightbox(image, categories.find(cat => cat.id === selectedCategory).images)}
                   >
                     {/* Image */}
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                      loading="lazy"
-                    />
+                    <picture>
+                      <source srcSet={image.src.replace('.jpg', '.webp')} type="image/webp" />
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                    </picture>
 
                     {/* Hover Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col items-center justify-end p-6">
@@ -399,7 +293,6 @@ const GallerySection = () => {
             </motion.div>
           )}
         </AnimatePresence>
-        )}
 
       </div>
 
@@ -471,6 +364,7 @@ const GallerySection = () => {
                 damping: 25
               }}
               onClick={(e) => e.stopPropagation()}
+              loading="lazy"
             />
 
             {/* Counter & Navigation Hint */}

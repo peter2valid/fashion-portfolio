@@ -12,11 +12,15 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex items-center justify-center bg-creamBg overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0">
-        <img
-          src="/images/hero.jpg"
-          alt="Hope Ntinyari"
-          className="w-full h-full object-cover object-center"
-        />
+        <picture>
+          <source srcSet="/images/hero.webp" type="image/webp" />
+          <img
+            src="/images/hero.jpg"
+            alt="Hope Ntinyari"
+            className="w-full h-full object-cover object-center"
+            loading="eager"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-creamBg"></div>
       </div>
 

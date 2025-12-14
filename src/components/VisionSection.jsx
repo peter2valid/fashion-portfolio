@@ -33,11 +33,15 @@ My goal is to work with brands that value creativity, diversity, and innovation.
               transition={{ duration: 0.6 }}
             >
               <div className="border-2 border-borderBlack overflow-hidden shadow-lg grayscale">
-                <img
-                  src={content.layoutImage}
-                  alt="Vision"
-                  className="w-full h-auto object-cover"
-                />
+                <picture>
+                  <source srcSet="/images/myvision.webp" type="image/webp" />
+                  <img
+                    src={content.layoutImage}
+                    alt="Vision"
+                    className="w-full h-auto object-cover"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
             </motion.div>
 

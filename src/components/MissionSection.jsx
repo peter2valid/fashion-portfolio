@@ -85,11 +85,15 @@ const MissionSection = () => {
               transition={{ duration: 0.6 }}
             >
               <div className="border-2 border-borderBlack overflow-hidden shadow-lg">
-                <img
-                  src={content.layoutImage}
-                  alt="Mission"
-                  className="w-full h-auto object-cover"
-                />
+                <picture>
+                  <source srcSet="/images/my-mission.webp" type="image/webp" />
+                  <img
+                    src={content.layoutImage}
+                    alt="Mission"
+                    className="w-full h-auto object-cover"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <Starburst className="absolute -bottom-3 -right-3" />
             </motion.div>
