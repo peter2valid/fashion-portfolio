@@ -101,11 +101,15 @@ My journey in modeling has been shaped by a commitment to professionalism, creat
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <div className="border-2 border-borderBlack overflow-hidden shadow-xl">
-                <img
-                  src={content.accentImage}
-                  alt="Hope Ntinyari"
-                  className="w-full h-auto object-cover"
-                />
+                <picture>
+                  <source srcSet="/images/aboutme.webp" type="image/webp" />
+                  <img
+                    src={content.accentImage}
+                    alt="Hope Ntinyari"
+                    className="w-full h-auto object-cover"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
               <Starburst className="absolute -top-3 -right-3" />
             </motion.div>
